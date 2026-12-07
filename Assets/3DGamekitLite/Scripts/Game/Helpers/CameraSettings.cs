@@ -29,6 +29,8 @@ namespace Gamekit3D
         public InvertSettings keyboardAndMouseInvertSettings;
         public InvertSettings controllerInvertSettings;
         public bool allowRuntimeCameraSettingsChanges;
+        public bool alignInitialYawWithPlayer = true;
+        public float initialCameraYaw;
 
         public Unity.Cinemachine.CinemachineFreeLook Current
         {
@@ -61,6 +63,17 @@ namespace Gamekit3D
         {
             UpdateCameraSettings();
             SetupCinemachineInputOverride();
+        }
+
+        void Start()
+        {
+            float initialYaw = initialCameraYaw;
+
+            if (alignInitialYawWithPlayer && follow != null)
+                initialYaw += follow.eulerAngles.y;
+
+            SetInitialCameraYaw(keyboardAndMouseCamera, initialYaw);
+            SetInitialCameraYaw(controllerCamera, initialYaw);
         }
 
         void Update()
@@ -104,6 +117,12 @@ namespace Gamekit3D
                 currentCam.m_XAxis.m_InputAxisValue = cameraInput.x;
                 currentCam.m_YAxis.m_InputAxisValue = cameraInput.y;
             }
+        }
+
+        void SetInitialCameraYaw(Unity.Cinemachine.CinemachineFreeLook camera, float yaw)
+        {
+            if (camera != null)
+                camera.m_XAxis.Value = yaw;
         }
 
         void UpdateCameraSettings()

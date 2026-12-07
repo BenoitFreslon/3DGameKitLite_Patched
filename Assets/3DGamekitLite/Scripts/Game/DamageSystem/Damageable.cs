@@ -57,6 +57,15 @@ namespace Gamekit3D
             }
         }
 
+        public void AddHitPoints(int points)
+        {
+            points = Mathf.Abs(points);
+
+            currentHitPoints += points;
+            if (currentHitPoints > maxHitPoints)
+                currentHitPoints = maxHitPoints;
+        }
+
         public void ResetDamage()
         {
             currentHitPoints = maxHitPoints;
